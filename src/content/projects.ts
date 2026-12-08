@@ -95,8 +95,6 @@ export const projects: Project[] = [
     technologies: ["LLMs", "Hybrid Retrieval", "RAG", "API Design", "Python"],
     relatedProjects: ["logibrain", "rashad"],
     visualSystem: "governed-layer",
-    reviewNote:
-      "Added 2026-12-08 from the Technical CV (Syntech role). Problem framing and architecture node wording are a summary of the CV bullets; confirm with Syntech what can be shown publicly.",
   },
   {
     slug: "noor",

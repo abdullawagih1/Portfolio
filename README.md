@@ -216,8 +216,7 @@ hunt through components to change copy — edit the typed data files instead:
 
 `src/content/projects.ts` has an optional `reviewNote` field on `Project`. It
 is **never rendered** — it's a note-to-self for the content owner. Currently
-`rashad` uses it (not in the Technical CV) and `umrany` uses it (confirm the
-public wording with Syntech before the PR goes live).
+only `rashad` uses it, because it isn't in the Technical CV.
 
 ---
 
@@ -310,8 +309,7 @@ before calling this fully production-verified.
 
 These were deliberately left out of the visible UI rather than guessed:
 
-1. **UMRANY wording** — confirm with Syntech that the public description of
-   the engagement is approved (see `reviewNote` in `projects.ts`).
+1. **UMRANY wording** — approved by Syntech for public display (2026-12-08).
 2. **Rashad project** — not one of the Technical CV's six Selected Client
    Projects. Retained as an additional, non-featured project by decision on
    2026-10-21 (see `reviewNote` in `projects.ts`).
