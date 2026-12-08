@@ -28,7 +28,7 @@ export function TeachingPreview() {
           </p>
           <Link
             href="/teaching"
-            className="mt-6 inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.1em] text-primary-600 dark:text-primary-300"
+            className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-primary-600 dark:text-primary-300"
           >
             Visit the teaching page
             <ArrowRight size={13} />

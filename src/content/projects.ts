@@ -27,7 +27,7 @@ export type Project = {
   outcomes: string[];
   technologies: string[];
   relatedProjects: string[];
-  visualSystem: "evidence-trail" | "operations-inbox" | "diagnosis-roadmap" | "proposal-flow" | "privacy-tracking" | "modular-exam" | "property-graph";
+  visualSystem: "governed-layer" | "evidence-trail" | "operations-inbox" | "diagnosis-roadmap" | "proposal-flow" | "privacy-tracking" | "modular-exam" | "property-graph";
   /**
    * Internal note for the content owner — never rendered in the UI.
    * Used to flag facts that still need confirmation against a primary source.
@@ -39,6 +39,65 @@ const sharedConfidentiality =
   "Some implementation details are intentionally limited to protect client confidentiality and intellectual property.";
 
 export const projects: Project[] = [
+  {
+    slug: "umrany",
+    title: "UMRANY — Construction AI Intelligence Layer",
+    name: "UMRANY",
+    subtitle: "Construction AI Intelligence Layer",
+    category: "Construction AI",
+    domain: "Construction",
+    role: "AI Engineer (Syntech)",
+    status: "confidential-engagement",
+    statusLabel: "Active Client Engagement",
+    featured: true,
+    confidentialityNote: sharedConfidentiality,
+    summary:
+      "A centralized AI intelligence layer for UMRANY, a construction platform: one governed layer serving 17 capabilities, from BOQ analysis to provider matching and offer comparison.",
+    problem: [
+      "A construction marketplace needs AI in many places at once: reading bills of quantities, matching projects to the right providers, and comparing the offers that come back.",
+      "Building each of those as a separate integration would duplicate retrieval, multiply security reviews, and make it hard to audit what the AI did for which customer.",
+    ],
+    responsibilities: [
+      "Designing and developing the centralized AI layer and its 17-capability scope.",
+      "Defining the hybrid retrieval approach and the API contracts the platform calls.",
+      "Defining AI governance controls: tenant isolation, role-based authorization, auditability, and human review.",
+    ],
+    capabilities: [
+      "BOQ analysis",
+      "Provider matching",
+      "Offer comparison",
+      "Hybrid retrieval",
+      "API contracts",
+      "Tenant isolation",
+      "Human review",
+    ],
+    architecture: [
+      { label: "Platform API Contracts", description: "Every AI capability is exposed to the platform through a defined contract instead of ad-hoc calls." },
+      { label: "Tenant Isolation", description: "Each customer's data stays inside its own boundary across retrieval and generation." },
+      { label: "Role-Based Authorization", description: "What a user may ask the AI layer depends on their role on the platform." },
+      { label: "Hybrid Retrieval", description: "Hybrid retrieval over the platform's construction documents, such as BOQs and offers." },
+      { label: "Capability Services", description: "BOQ analysis, provider matching, offer comparison, and the rest of the 17 capabilities share one core." },
+      { label: "Audit & Human Review", description: "AI outputs are logged for audit, and consequential results go through human review." },
+    ],
+    aiDesign: [
+      "One shared intelligence layer instead of one integration per feature, so retrieval, prompts, and evaluation are built once.",
+      "Hybrid retrieval over construction documents such as BOQs and offers.",
+      "Human review placed on the outputs that drive commercial decisions, such as offer comparison.",
+    ],
+    security: [
+      "Tenant isolation across retrieval and generation.",
+      "Role-based authorization on every AI capability.",
+      "Auditability of AI actions and outputs.",
+    ],
+    outcomes: [
+      "In progress: the AI layer's capability scope, retrieval design, API contracts, and governance controls are defined and under development.",
+    ],
+    technologies: ["LLMs", "Hybrid Retrieval", "RAG", "API Design", "Python"],
+    relatedProjects: ["logibrain", "rashad"],
+    visualSystem: "governed-layer",
+    reviewNote:
+      "Added 2026-12-08 from the Technical CV (Syntech role). Problem framing and architecture node wording are a summary of the CV bullets; confirm with Syntech what can be shown publicly.",
+  },
   {
     slug: "noor",
     title: "NOOR — Clinical Intelligence Platform",

@@ -3,14 +3,47 @@
 @tailwind utilities;
 
 :root {
-  --tw-grid-line: rgba(17, 22, 42, 0.05);
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --tw-grid-line: rgba(27, 42, 74, 0.06);
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Engineer mode (default): jade green, built from the CV green #1F7A5C. */
+  --primary-50: 234 247 241;
+  --primary-100: 207 238 224;
+  --primary-200: 162 222 196;
+  --primary-300: 108 201 163;
+  --primary-400: 63 179 134;
+  --primary-500: 35 153 110;
+  --primary-600: 31 122 92;
+  --primary-700: 26 101 80;
+  --primary-800: 22 81 65;
+  --primary-900: 18 63 52;
+}
+
+/* Instructor mode: chalk amber. Set on <html> before first paint (see layout). */
+html[data-mode="instructor"] {
+  --primary-50: 252 246 234;
+  --primary-100: 248 234 203;
+  --primary-200: 241 213 154;
+  --primary-300: 232 189 104;
+  --primary-400: 220 164 67;
+  --primary-500: 198 138 43;
+  --primary-600: 166 111 31;
+  --primary-700: 133 87 27;
+  --primary-800: 105 69 26;
+  --primary-900: 85 57 23;
 }
 
 .dark {
-  --tw-grid-line: rgba(245, 246, 250, 0.06);
+  --tw-grid-line: rgba(233, 238, 246, 0.05);
+}
+
+/* Content that only belongs to one mode. Both variants are server-rendered,
+   CSS picks one, so there is no flash and no client re-render. */
+html:not([data-mode="instructor"]) .only-instructor,
+html[data-mode="instructor"] .only-engineer {
+  display: none !important;
 }
 
 @layer base {
@@ -55,7 +88,7 @@
   }
 
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.18em] text-primary-600 dark:text-primary-300;
+    @apply font-body text-[13px] font-medium tracking-normal text-primary-600 dark:text-primary-300;
   }
 
   .card-blueprint {
@@ -71,7 +104,7 @@
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.25s ease;
-    border-color: theme("colors.accent.500");
+    border-color: rgb(var(--primary-400));
   }
 
   .card-blueprint::before {
@@ -100,4 +133,83 @@
   .skip-link {
     @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-ink-inverse;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Live pipeline connectors (hero + chat trace). Vertical on small screens,
+   horizontal from lg. Packets only move while the pipeline is running and
+   never under reduced motion.
+--------------------------------------------------------------------------- */
+.connector-line {
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 100%;
+}
+
+.packet {
+  width: 6px;
+  height: 6px;
+  left: -2.5px;
+  top: 0;
+  opacity: 0;
+}
+
+.pipeline[data-running="true"] .packet {
+  animation: packet-y 1.8s linear infinite;
+}
+
+@media (min-width: 1024px) {
+  .connector-line {
+    top: 50%;
+    width: 100%;
+    height: 1px;
+  }
+
+  .packet {
+    left: 0;
+    top: calc(50% - 2.5px);
+  }
+
+  .pipeline[data-running="true"] .packet {
+    animation-name: packet-x;
+  }
+}
+
+@keyframes packet-x {
+  0% { left: 0; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: calc(100% - 6px); opacity: 0; }
+}
+
+@keyframes packet-y {
+  0% { top: 0; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { top: calc(100% - 6px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipeline .packet {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+/* The chat trace stays vertical at every width. */
+.pipeline-vertical .connector-line {
+  top: 0 !important;
+  left: 0 !important;
+  width: 1px !important;
+  height: 100% !important;
+}
+
+.pipeline-vertical .packet {
+  left: -2.5px !important;
+  top: 0 !important;
+}
+
+.pipeline-vertical[data-running="true"] .packet {
+  animation-name: packet-y !important;
 }

@@ -28,7 +28,7 @@ export default function HackathonsPage() {
                 <div className="flex items-start gap-4">
                   <Trophy className="mt-1 flex-shrink-0 text-accent-500" size={22} />
                   <div>
-                    <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-faint dark:text-ink-inverse/45">
+                    <p className="font-mono text-[12px] text-ink-faint dark:text-ink-inverse/45">
                       {h.roleTitle} · {h.domain}
                     </p>
                     <h2 className="mt-1.5 font-display text-[20px] font-semibold text-ink dark:text-ink-inverse">
@@ -54,7 +54,7 @@ export default function HackathonsPage() {
                 </ul>
 
                 <div className="mt-6 flex flex-wrap gap-2 border-t border-line pt-5 dark:border-line-dark">
-                  <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-faint dark:text-ink-inverse/40">
+                  <span className="font-mono text-[12px] text-ink-faint dark:text-ink-inverse/40">
                     Partners
                   </span>
                   {h.partners.map((p) => (

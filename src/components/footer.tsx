@@ -19,7 +19,7 @@ export function Footer() {
         <div>
           <p className="eyebrow mb-3">Explore</p>
           <ul className="space-y-2 text-sm">
-            {siteConfig.nav.map((item) => (
+            {[...siteConfig.nav, ...siteConfig.moreNav].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -42,6 +42,25 @@ export function Footer() {
                 className="text-ink-soft transition-colors hover:text-primary-600 dark:text-ink-inverse/70 dark:hover:text-primary-300"
               >
                 Technical CV
+              </a>
+            </li>
+            <li>
+              <a
+                href={siteConfig.cv.teaching.href}
+                download
+                className="text-ink-soft transition-colors hover:text-primary-600 dark:text-ink-inverse/70 dark:hover:text-primary-300"
+              >
+                Teaching CV
+              </a>
+            </li>
+            <li>
+              <a
+                href={siteConfig.github}
+                target="_blank"
+                rel="noreferrer"
+                className="text-ink-soft transition-colors hover:text-primary-600 dark:text-ink-inverse/70 dark:hover:text-primary-300"
+              >
+                GitHub
               </a>
             </li>
           </ul>
@@ -74,8 +93,8 @@ export function Footer() {
       </div>
 
       <div className="border-t border-line py-6 dark:border-line-dark">
-        <p className="container-page font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint dark:text-ink-inverse/40">
-          © {year} Abdullah Wagih Ibrahim — Architect · Builder · Educator
+        <p className="container-page text-[13px] text-ink-faint dark:text-ink-inverse/45">
+          © {year} Abdullah Wagih Ibrahim. Builds AI systems and teaches people to build them.
         </p>
       </div>
     </footer>

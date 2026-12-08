@@ -9,7 +9,7 @@ export type TeachingRole = {
 };
 
 export const teachingPhilosophy =
-  "I teach the way I build: project-first. Every concept is anchored to a real, working system so learners leave with something they built, not just something they understood. Because I actively practice as an AI Engineer, my labs reflect current industry tooling and real production constraints rather than textbook simplifications.";
+  "I teach the way I build: project-first. Every concept is anchored to a real, working system, such as a fraud-detection model, a medical image classifier, or a RAG pipeline, so learners leave with something they built, not just something they understood. Because I actively practice as an AI Engineer, my labs reflect current industry tooling and real production constraints rather than textbook simplifications.";
 
 export const teachingRoles: TeachingRole[] = [
   {
@@ -18,10 +18,10 @@ export const teachingRoles: TeachingRole[] = [
     location: "Cairo, Egypt",
     period: "Oct 2024 — Present",
     employment: "Part-time",
-    summary: "Teaching NLP and LLM-driven application development to university students and industry trainees.",
+    summary: "Teaching NLP and LLM-driven application development in MCIT's national DEPI program to university students and industry trainees.",
     highlights: [
       "Transformer architectures, encoder-decoder models, embeddings, and RAG in hands-on labs",
-      "Real-world NLP capstone projects in healthcare and finance using Python and deep learning frameworks",
+      "Real-world NLP capstone projects in healthcare and finance using Python and deep learning frameworks, guiding 100+ trainees per cohort",
     ],
   },
   {

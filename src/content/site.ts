@@ -15,23 +15,34 @@ export const siteConfig = {
   phone: "+20 100 214 3879",
   linkedin: "https://linkedin.com/in/abdullah-wagih",
   linkedinLabel: "linkedin.com/in/abdullah-wagih",
-  roleLine: "AI Engineer at Rubix · AI Engineer at Vitamera · AI Instructor · Cairo, Egypt",
-  // The Teaching CV is intentionally not published until a reviewed edition
-  // without placeholders is approved.
+  github: "https://github.com/abdullawagih1",
+  githubLabel: "github.com/abdullawagih1",
+  roleLine: "AI Engineer at Rubix and Syntech, and AI Instructor, based in Cairo",
+  learnersTrained: "1000+",
+  // One CV per audience. The Teaching CV was reviewed on 2026-12-08 (numbers
+  // and titles aligned with the Technical CV, no placeholders).
   cv: {
     technical: {
       href: "/Abdullah-Wagih-Technical-CV.pdf",
       label: "Download Technical CV",
     },
+    teaching: {
+      href: "/Abdullah-Wagih-Teaching-CV.pdf",
+      label: "Download Teaching CV",
+    },
   },
   nav: [
     { label: "Work", href: "/work" },
-    { label: "Architecture", href: "/#how-i-architect" },
     { label: "Teaching", href: "/teaching" },
-    { label: "Hackathons", href: "/hackathons" },
-    { label: "Publication", href: "/publication" },
+    { label: "Ask me", href: "/#ask" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
+  ],
+  // Secondary links, shown in the footer.
+  moreNav: [
+    { label: "Architecture approach", href: "/#how-i-architect" },
+    { label: "Hackathons", href: "/hackathons" },
+    { label: "Publication", href: "/publication" },
   ],
   contactReasons: [
     "AI architecture consulting",

@@ -15,13 +15,15 @@ export type Publication = {
 };
 
 export const publication: Publication = {
-  title: "Automated Blood Cancer Detection Models Based on Transfer Learning",
+  title: "Automated Blood Cancer Detection Models Based on EfficientNet-B3 Architecture and Transfer Learning",
   journal: "Indonesian Journal of Electrical Engineering and Computer Science",
   year: "2024",
   summary:
     "Proposed a transfer-learning approach to blood cancer detection using pre-trained convolutional neural network models.",
-  // doi, volume, issue, and externalUrl are intentionally omitted — they were
-  // not present in the verified source material. Add them here once confirmed
-  // against the publisher record; the publication page will pick them up
-  // automatically.
+  // DOI, volume, issue, and link confirmed from the DOI link in the owner's
+  // Technical and Teaching CVs (Dec 2026).
+  doi: "10.11591/ijeecs.v36.i3.pp1731-1738",
+  volume: "36",
+  issue: "3",
+  externalUrl: "https://doi.org/10.11591/ijeecs.v36.i3.pp1731-1738",
 };

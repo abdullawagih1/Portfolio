@@ -36,7 +36,7 @@ export function TechMarquee() {
           <span
             key={`${tech}-${i}`}
             role="listitem"
-            className="flex-shrink-0 font-mono text-[12.5px] uppercase tracking-[0.12em] text-ink-faint dark:text-ink-inverse/40"
+            className="flex-shrink-0 font-mono text-[13px] text-ink-faint dark:text-ink-inverse/40"
           >
             {tech}
           </span>
