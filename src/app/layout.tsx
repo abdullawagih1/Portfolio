@@ -7,6 +7,14 @@ import { Footer } from "@/components/footer";
 import { SkipLink } from "@/components/skip-link";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { personJsonLd, profilePageJsonLd } from "@/lib/structured-data";
+import { ModeProvider, modeScript } from "@/lib/mode";
+// Self-hosted IBM Plex (no request to Google Fonts at runtime or build time).
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/400-italic.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -39,15 +47,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const jsonLd = [personJsonLd(), profilePageJsonLd()];
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-mode="engineer" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-          rel="stylesheet"
-        />
+        {/* Sets <html data-mode> before first paint so mode colors never flash. */}
+        {/* eslint-disable-next-line react/no-danger */}
+        <script dangerouslySetInnerHTML={{ __html: modeScript }} />
         {jsonLd.map((entry, i) => (
           <script
             key={i}
@@ -58,12 +62,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         ))}
       </head>
       <body>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
-          <SkipLink />
-          <Header />
-          <main id="main-content">{children}</main>
-          <Footer />
-          <ScrollProgress />
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+          <ModeProvider>
+            <SkipLink />
+            <Header />
+            <main id="main-content">{children}</main>
+            <Footer />
+            <ScrollProgress />
+          </ModeProvider>
         </ThemeProvider>
         <Analytics />
       </body>

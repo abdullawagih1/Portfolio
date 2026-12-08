@@ -13,18 +13,18 @@ export function FeaturedWork() {
           <SectionHeading
             eyebrow="Selected Work"
             title="Enterprise AI platforms, architected end to end"
-            description="A sample of confidential client engagements spanning healthcare, logistics, and career development — shown at the level of architecture and capability, not implementation detail."
+            description="Client engagements across construction, healthcare, logistics, and career development, shown at the level of architecture and capability rather than implementation detail."
           />
           <Link
             href="/work"
-            className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.1em] text-primary-600 dark:text-primary-300"
+            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-primary-600 dark:text-primary-300"
           >
             View all work
             <ArrowRight size={13} />
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2">
           {featuredProjects.map((project, i) => (
             <Reveal key={project.slug} delay={i * 0.06}>
               <ProjectCard project={project} featured />

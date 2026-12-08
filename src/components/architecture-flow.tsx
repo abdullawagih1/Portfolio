@@ -67,7 +67,7 @@ export function ArchitectureFlow({
           >
             <div className="mb-3 flex items-center gap-2">
               <span className={`h-1.5 w-1.5 rounded-full ${dot}`} aria-hidden="true" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint dark:text-ink-inverse/40">
+              <span className="font-mono text-[12px] text-ink-faint dark:text-ink-inverse/40">
                 Node {String(i + 1).padStart(2, "0")}
               </span>
             </div>

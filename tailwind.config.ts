@@ -6,49 +6,46 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Brand tokens. Navy and green come from the CV; the "primary" scale is
+        // a CSS variable so the whole accent can switch with the Engineer /
+        // Instructor mode (see globals.css, html[data-mode]).
         canvas: {
-          DEFAULT: "#FAFAF7",
-          alt: "#F2F1EB",
-          dark: "#0E1220",
-          "dark-alt": "#151A2B",
+          DEFAULT: "#F5F7FB",
+          alt: "#EBEFF6",
+          dark: "#0D1729",
+          "dark-alt": "#111E35",
         },
         surface: {
           DEFAULT: "#FFFFFF",
-          dark: "#161C2E",
+          dark: "#142038",
         },
         ink: {
-          DEFAULT: "#11162A",
-          soft: "#4A5169",
-          faint: "#8A90A3",
-          inverse: "#F5F6FA",
+          DEFAULT: "#1B2A4A",
+          soft: "#4A5A78",
+          faint: "#8592AA",
+          inverse: "#E9EEF6",
         },
         line: {
-          DEFAULT: "#E3E2DA",
-          dark: "#262C42",
+          DEFAULT: "#D8DEEA",
+          dark: "#24365A",
         },
-        primary: {
-          50: "#EEF3FF",
-          100: "#DCE7FF",
-          200: "#B7CBFF",
-          300: "#8CA9FA",
-          400: "#5C81ED",
-          500: "#3560DA",
-          600: "#2247BE",
-          700: "#1C3A9C",
-          800: "#182F79",
-          900: "#152660",
-        },
+        primary: Object.fromEntries(
+          [50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((k) => [
+            k,
+            `rgb(var(--primary-${k}) / <alpha-value>)`,
+          ])
+        ),
         accent: {
-          50: "#E9FBF6",
-          100: "#CDF5E8",
-          200: "#9BE9D3",
-          300: "#63D5B8",
-          400: "#33BA9C",
-          500: "#159C81",
-          600: "#0F8268",
-          700: "#0C6A55",
-          800: "#0A5645",
-          900: "#08453A",
+          50: "#EEF3FB",
+          100: "#DCE6F6",
+          200: "#B9CBEA",
+          300: "#8FA9D9",
+          400: "#6788C4",
+          500: "#4A6BAA",
+          600: "#3B568C",
+          700: "#304670",
+          800: "#273958",
+          900: "#1F2D45",
         },
       },
       fontFamily: {

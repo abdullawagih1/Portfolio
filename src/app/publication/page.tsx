@@ -29,8 +29,13 @@ export default function PublicationPage() {
             {publication.title}
           </h2>
           <p className="mt-2 text-[14.5px] text-ink-soft dark:text-ink-inverse/70">
-            {publication.journal} · {publication.year}
+            {publication.journal}, {publication.year}
+            {publication.volume && `, vol. ${publication.volume}`}
+            {publication.issue && `, no. ${publication.issue}`}
           </p>
+          {publication.doi && (
+            <p className="mt-1 text-[13px] text-ink-faint dark:text-ink-inverse/50">DOI {publication.doi}</p>
+          )}
           <p className="mt-5 text-[14.5px] leading-relaxed text-ink-soft dark:text-ink-inverse/75">
             {publication.summary}
           </p>
@@ -40,19 +45,14 @@ export default function PublicationPage() {
               href={publication.externalUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-[0.1em] text-primary-600 dark:text-primary-300"
+              className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium text-primary-600 hover:underline dark:text-primary-300"
             >
-              View publication
+              Read the paper
               <ExternalLink size={13} />
             </a>
           )}
         </div>
 
-        <p className="mt-6 max-w-2xl text-[13px] text-ink-faint dark:text-ink-inverse/45">
-          Reported here with the details confirmed at the time of writing. A direct link and full
-          citation details (DOI, volume, issue) will be added once confirmed against the publisher
-          record.
-        </p>
       </div>
     </div>
   );

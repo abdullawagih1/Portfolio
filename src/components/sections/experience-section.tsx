@@ -23,7 +23,7 @@ export function ExperienceSection() {
                   <p className="mt-1 text-[14px] text-ink-soft dark:text-ink-inverse/70">
                     {role.org} · {role.location}
                   </p>
-                  <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-faint dark:text-ink-inverse/45">
+                  <p className="mt-2 font-mono text-[12px] text-ink-faint dark:text-ink-inverse/45">
                     {role.period} · {role.employment}
                   </p>
                 </div>

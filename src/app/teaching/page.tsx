@@ -52,7 +52,7 @@ export default function TeachingPage() {
                     <p className="mt-1 text-[14px] text-ink-soft dark:text-ink-inverse/70">
                       {role.org} · {role.location}
                     </p>
-                    <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-faint dark:text-ink-inverse/45">
+                    <p className="mt-2 font-mono text-[12px] text-ink-faint dark:text-ink-inverse/45">
                       {role.period} · {role.employment}
                     </p>
                   </div>
@@ -90,7 +90,7 @@ export default function TeachingPage() {
                   {c.title}
                 </h3>
                 <p className="mt-1.5 text-[13.5px] text-ink-soft dark:text-ink-inverse/70">{c.detail}</p>
-                <p className="mt-2 font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-faint dark:text-ink-inverse/40">
+                <p className="mt-2 font-mono text-[12px] text-ink-faint dark:text-ink-inverse/40">
                   {c.org}
                 </p>
               </div>
@@ -135,7 +135,7 @@ export default function TeachingPage() {
                 href="/hackathons"
                 className="card-blueprint group border p-5 transition-colors hover:border-accent-400"
               >
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-faint dark:text-ink-inverse/45">
+                <p className="font-mono text-[12px] text-ink-faint dark:text-ink-inverse/45">
                   {h.roleTitle}
                 </p>
                 <h3 className="mt-1.5 font-display text-[15px] font-semibold text-ink dark:text-ink-inverse">

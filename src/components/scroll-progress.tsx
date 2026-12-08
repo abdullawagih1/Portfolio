@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, useScroll, useSpring, useTransform, useReducedMotion, AnimatePresence } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 const SIZE = 44;
 const STROKE = 2.5;
@@ -12,6 +13,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const shouldReduceMotion = useReducedMotion();
+  const pathname = usePathname();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
@@ -19,14 +21,26 @@ export function ScrollProgress() {
   });
   const dashOffset = useTransform(smoothProgress, (v) => CIRCUMFERENCE * (1 - v));
 
-  const [visible, setVisible] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [chatInView, setChatInView] = useState(false);
+  const visible = scrolled && !chatInView;
 
   useEffect(() => {
     const unsubscribe = scrollYProgress.on("change", (v) => {
-      setVisible(v > 0.06);
+      setScrolled(v > 0.06);
     });
     return unsubscribe;
   }, [scrollYProgress]);
+
+  // Step aside while the chat input is on screen, so the button never covers "Send".
+  useEffect(() => {
+    setChatInView(false);
+    const input = document.querySelector("#ask form");
+    if (!input || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([entry]) => setChatInView(entry.isIntersecting));
+    io.observe(input);
+    return () => io.disconnect();
+  }, [pathname]);
 
   function scrollToTop() {
     window.scrollTo({ top: 0, behavior: shouldReduceMotion ? "auto" : "smooth" });

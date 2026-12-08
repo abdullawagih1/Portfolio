@@ -1,7 +1,25 @@
 # Abdullah Wagih — AI Engineer Portfolio
 
-A production Next.js 14 (App Router) portfolio built for Abdullah Wagih Ibrahim: AI Engineer,
-Generative AI Engineer, and Technical Educator.
+A production Next.js 14 (App Router) portfolio built for Abdullah Wagih Ibrahim: AI Engineer
+and AI Instructor.
+
+## What's new in v3
+
+- **Engineer / Instructor switch** in the header. One site, two readings: the hero, accent
+  color (jade for engineering, chalk amber for teaching), CV download, and section order all
+  change. The choice is remembered and shareable as `?mode=instructor`.
+- **Live architecture hero.** The hero shows how his systems are built (Sources, Retrieval,
+  Routing, Agents, Review) or, in instructor mode, how his courses are built (Concept, Lab,
+  Project, Mentoring, Challenge). It steps through on its own and links each stage to the
+  projects that use it. Keyboard accessible; still under reduced motion.
+- **Ask my portfolio.** A chatbot that answers only from this site's content, with numbered
+  sources, plus an "Under the hood" panel showing retrieval, model, latency, and cost for
+  every answer. Runs without any key (it quotes the retrieved passages directly); add
+  `OPENAI_API_KEY` to get written answers.
+- **Content:** UMRANY (Syntech) added as the first case study; Rubix and Syntech shown as
+  current roles; 1000+ learners; publication DOI, volume, and issue; Teaching CV published.
+- **Type:** IBM Plex Sans and IBM Plex Mono, self-hosted through `@fontsource` (no Google
+  Fonts request at build or run time).
 
 ---
 
@@ -38,13 +56,8 @@ Visit `http://localhost:3000`.
      - `GMAIL_USER` + `GMAIL_APP_PASSWORD` — works immediately, no domain needed, **or**
      - `RESEND_API_KEY` (+ verified domain) — more "branded" but requires DNS setup
    - `CONTACT_TO_EMAIL` — optional, defaults to `abdullawagih1@gmail.com`
+   - `OPENAI_API_KEY` — optional, turns on written answers in "Ask my portfolio" (see §3)
 4. Deploy. Vercel will run `npm run build` automatically.
-
-> **Note on fonts:** this sandbox's network sandbox blocks `fonts.googleapis.com`
-> at build time, so Next's automatic font-stylesheet optimization was skipped
-> locally (you'll see a harmless build warning about it). On Vercel — which has
-> normal internet access — this resolves itself automatically and the fonts
-> will be optimized and self-hosted as expected. No action needed.
 
 ---
 
@@ -60,6 +73,35 @@ See `.env.example`. Copy it to `.env.local` for local development.
 | `RESEND_API_KEY`        | No       | Enables email delivery via Resend instead of Gmail (Option B)   |
 | `EMAIL_FROM`            | No       | Custom "From" address for Resend — only once its domain is verified |
 | `CONTACT_TO_EMAIL`      | No       | Overrides the inbox contact-form submissions are delivered to    |
+| `OPENAI_API_KEY`        | No       | Lets "Ask my portfolio" write answers with an OpenAI model. Without it, answers quote the retrieved passages |
+| `OPENAI_MODEL`          | No       | Model for the chatbot. Defaults to `gpt-6-luna` (the cheapest)   |
+| `OPENAI_PRICE_INPUT`    | No       | USD per 1M input tokens, for the cost shown in "Under the hood". Only needed for a model the code doesn't know |
+| `OPENAI_PRICE_OUTPUT`   | No       | USD per 1M output tokens, same purpose                           |
+
+### "Ask my portfolio" (`/api/ask`)
+
+How an answer is made:
+
+1. **Retrieve.** `src/lib/knowledge.ts` turns the files in `src/content/` into about 37
+   passages (one overview and one design passage per project, each role, teaching,
+   hackathons, the publication, skills). A question is matched against them with BM25
+   keyword search plus a small synonym list. The best 4 passages are kept. Editing content
+   updates the chatbot on the next deploy; there is no separate index to rebuild.
+2. **Generate.** With `OPENAI_API_KEY` set, the passages and the question go to the OpenAI
+   Responses API with instructions to answer only from them, cite `[1]`, `[2]`, and stay
+   under 110 words. `store: false`, 15-second timeout. If the call fails, the answer falls
+   back to quoting the passages.
+3. **Trace.** The response includes timings, token counts, and cost, which the
+   "Under the hood" panel displays.
+
+Limits: questions of 3–400 characters, request bodies up to 4 KB, 6 questions per minute
+and 40 per day per visitor (best-effort, in memory per server instance). Obvious attempts to
+override the instructions are answered without calling the model. Answers are rendered as
+text only, never as HTML.
+
+To add the key on Vercel: Project → Settings → Environment Variables → add
+`OPENAI_API_KEY` for Production → redeploy. Set a monthly spend limit on the OpenAI
+account as well; with the default model a typical answer costs a small fraction of a cent.
 
 Without any email provider configured, the contact form still validates
 input correctly but tells the visitor email delivery isn't set up yet and
@@ -107,7 +149,8 @@ at an infinite spinner.
 ```
 src/
   app/                  Routes (App Router)
-    page.tsx             Homepage
+    page.tsx             Homepage (hero, Ask my portfolio, then sections ordered by mode)
+    api/ask/route.ts     Chatbot endpoint: retrieval, optional OpenAI call, trace
     work/                /work index + /work/[slug] case study template
     teaching/            /teaching
     hackathons/          /hackathons
@@ -121,6 +164,10 @@ src/
   components/
     sections/            Homepage section components
     ui/                  Small shared primitives (section heading, status badge)
+    sections/hero.tsx, sections/ask-portfolio.tsx   Hero and chatbot
+    live-pipeline.tsx    The stepping pipeline in the hero
+    mode-switch.tsx      Engineer / Instructor toggle
+    mode-ordered.tsx     Reorders homepage sections for the current mode
     header.tsx, footer.tsx, contact-form.tsx, architecture-flow.tsx, ...
   content/               Typed content — the single source of truth for copy
     site.ts               Site-wide config, nav, contact info
@@ -130,10 +177,14 @@ src/
     teaching.ts               Teaching roles, curricula, philosophy
     hackathons.ts               Hackathon events
     publication.ts               The one verified publication
+    pipeline.ts                  Hero pipeline stages for each mode
   lib/
+    mode.tsx              Mode provider, useMode(), pre-paint script
+    knowledge.ts          Chatbot passages and BM25 search (server only)
     utils.ts, metadata.ts, structured-data.ts, actions.ts (contact form server action)
 public/
-  Abdullah-Wagih-Technical-CV.pdf   (approved Technical CV; Teaching CV not published)
+  Abdullah-Wagih-Technical-CV.pdf
+  Abdullah-Wagih-Teaching-CV.pdf
 ```
 
 ---
@@ -151,89 +202,42 @@ hunt through components to change copy — edit the typed data files instead:
 - **Change skills/capabilities** → `src/content/skills.ts`
 - **Change teaching content** → `src/content/teaching.ts`
 - **Change hackathons** → `src/content/hackathons.ts`
-- **Change publication details** → `src/content/publication.ts`. `doi`,
-  `volume`, `issue`, and `externalUrl` are intentionally left `undefined`
-  until you confirm them against the publisher record — the UI omits any
-  field that's missing rather than guessing.
-- **Site-wide config** (nav, contact info, CV filenames) → `src/content/site.ts`
+- **Change publication details** → `src/content/publication.ts` (title, DOI,
+  volume, issue, link). The UI omits any field left `undefined`.
+- **Change the hero pipeline** → `src/content/pipeline.ts`. Each stage lists
+  the project slugs it links to.
+- **Mode-specific content** → wrap it in an element with the class
+  `only-engineer` or `only-instructor`. Section order per mode is set in
+  `src/app/page.tsx`.
+- **Site-wide config** (nav, contact info, both CV files, role line, learner
+  count) → `src/content/site.ts`
 
 ### The `reviewNote` field
 
 `src/content/projects.ts` has an optional `reviewNote` field on `Project`. It
 is **never rendered** — it's a note-to-self for the content owner. Currently
-one project (`rashad`) uses it, because Rashad was described in the site
-brief but doesn't yet appear in either source CV. Recommend adding it to the
-Technical CV for consistency, or removing the note once confirmed.
+only `rashad` uses it, because it isn't in the Technical CV.
 
 ---
 
 ## 6. Design System Notes
 
-- **Palette:** warm off-white canvas (`#FAFAF7`) with deep navy ink
-  (`#11162A`), a royal-blue primary accent, and a teal/emerald secondary
-  accent — plus a full dark-mode palette (`class`-based, toggle in the header).
-- **Type:** Space Grotesk (display), Inter (body), JetBrains Mono (labels,
-  eyebrows, technical annotations) — the mono face is used deliberately for
-  structural/technical labels to reinforce the "architect" identity.
-- **Signature element:** blueprint corner-brackets (`.card-blueprint` in
-  `globals.css`) that appear on hover/focus of cards — a nod to technical
-  schematics that ties the visual language directly to "architecture."
-- **Motion system:** an `AnnotatedDiagram` component (`src/components/annotated-diagram.tsx`)
-  is the hero's signature visual — a central "Platform Core" card with
-  floating capability labels (RAG, AI Agents, Model Routing, Human Review)
-  connected by hand-drawn-style SVG lines that animate in on load. The same
-  "connect the nodes" language repeats in `ProcessFlow` (dashed lines
-  between the 6 architecture steps) and `ArchitectureFlow` (staggered,
-  connected node reveals in every case study). A single slow, pausable
-  `TechMarquee` rounds out the motion system. All of it was scoped
-  deliberately — see the note below.
-- **Motion design rationale:** this animation direction was planned against
-  a reference video showing a flashy, dark-mode SaaS/UI-kit marketing reel
-  (fast auto-scrolling galleries, neon red/orange accents, urgent copy). The
-  useful *mechanic* from that reference — floating annotated callouts
-  connected by lines to a central visual — was adopted and re-skinned in
-  the site's own navy/blue/teal palette, because it maps naturally onto
-  "architecture." The reference's flashy dark theme, marquee-heavy layout,
-  and urgency-driven copy were deliberately **not** adopted, since they
-  would have undone the calmer, enterprise-credible identity the rest of
-  the site is built around. The one marquee on the site is a single slow
-  row (44s loop), pauses on hover/focus, and is fully disabled under
-  `prefers-reduced-motion` — a restrained, accessible version of the pattern
-  rather than a copy of it.
-- **Second motion pass — cinematic product-site reference:** a later round
-  drew on seven "high-end Figma prototype" reference videos (luxury product
-  launches: a smart ring, a crystal flower, a snowboarding brand, a
-  supercar, etc.), all sharing a cinematic, WebGL-heavy visual language
-  (3D page-tilt transitions, oversized morphing hero objects, numbered path
-  carousels). That whole *genre* was rejected as a fit — it sells luxury and
-  drama, not architecture and reliability. Three specific, lower-cost
-  mechanics were extracted and re-applied in the site's existing visual
-  language instead: `WordReveal` (word-by-word headline entrance, used in
-  the Hero), a subtle cursor-tracked 3D tilt on the Hero diagram's central
-  card (`useMotionValue`/`useSpring` in `annotated-diagram.tsx` — a restrained
-  nod to "glass catching light" rather than a full page-tilt), and
-  `ScrollProgress` (a small fixed circular scroll-to-top indicator, bottom
-  right, that only appears once the visitor has scrolled). All three respect
-  `prefers-reduced-motion` — confirmed via automated reduced-motion emulation
-  showing the headline renders fully formed with zero animation.
-- **Bug fix — invisible connecting lines in `AnnotatedDiagram`:** an earlier
-  version of the diagram had two compounding bugs that made the SVG
-  connector lines invisible in production (though they looked fine in
-  isolated review): (1) the SVG `viewBox` height didn't match the 0-100
-  percentage scale used by the CSS-positioned labels, so a label's `y`
-  position and the line's `y` coordinate silently pointed at different
-  places; (2) the line's start point landed *inside* its own label card's
-  footprint rather than outside it, so the line was drawn underneath the
-  card's opaque background. Both were caught by rendering the page in an
-  actual headless browser and reading back computed bounding boxes rather
-  than trusting the JSX — the layout in `annotated-diagram.tsx` now uses
-  precomputed start/anchor coordinates verified against the real rendered
-  DOM, with generous spacing so every connector's path provably never
-  crosses under either card.
-- **Diagrams:** case-study "System Architecture" sections use
-  `ArchitectureFlow`, a reusable node-flow component driven entirely by each
-  project's `architecture` array in `projects.ts` — no hard-coded per-project
-  SVGs to maintain.
+- **Palette:** ink navy canvas in dark mode (`#0D1729`, the default) and a cool
+  off-white in light mode (`#F5F7FB`), navy ink (`#1B2A4A`), steel-blue lines.
+  The primary accent is a CSS-variable scale that changes with the mode:
+  jade green taken from the CV (`#1F7A5C`) for Engineer, chalk amber for
+  Instructor. Tailwind's `primary-*` classes read those variables, so every
+  component follows the mode without extra code.
+- **Type:** IBM Plex Sans for everything, IBM Plex Mono only for real data
+  (dates, metrics, the chatbot trace). Labels are sentence case; there are no
+  all-caps eyebrows.
+- **Signature element:** the live pipeline in the hero. It is the one moving
+  thing on first load; everything else stays quiet. The "Under the hood"
+  panel reuses the same pipeline language vertically.
+- **Motion:** the pipeline steps every 3.4 s only while it is on screen, and
+  stops when a visitor picks a stage. Reduced motion turns off the moving
+  packets and auto-advance. The tech marquee is a single slow row that pauses
+  on hover and focus.
 
 ---
 
@@ -247,6 +251,10 @@ Technical CV for consistency, or removing the note once confirmed.
 - Accessible mobile menu (`aria-expanded`, `aria-controls`, focus returns on close)
 - Form fields have associated `<label>` elements; error/success states use `role="status"`
 - Color contrast checked against the design tokens for both light and dark mode
+- Mode switch is a labelled group of `aria-pressed` buttons; switching modes
+  keeps DOM order and focus order matching the visual section order
+- The hero pipeline is a tablist (arrow keys, Home, End) with a live detail panel
+- Chat answers are announced through a polite live region
 
 ---
 
@@ -273,7 +281,7 @@ Run locally against this build:
 | `npm install`                             | ✅ Pass |
 | `npm run lint`                            | ✅ Pass — no warnings or errors |
 | `npm run typecheck` (`tsc --noEmit`)      | ✅ Pass |
-| `npm run build`                           | ✅ Pass — 19/19 routes generated |
+| `npm run build`                           | ✅ Pass — 20 routes (incl. dynamic `/api/ask`) |
 | All routes return HTTP 200                | ✅ Verified (`/`, `/work`, all 7 case studies, `/teaching`, `/hackathons`, `/publication`, `/about`, `/contact`, `/sitemap.xml`, `/robots.txt`) |
 | Unknown route returns 404                 | ✅ Verified |
 | Both CV downloads serve correct MIME type | ✅ Verified |
@@ -282,12 +290,15 @@ Run locally against this build:
 | JSON-LD present on homepage & publication page | ✅ Verified |
 | Reduced-motion support                    | ✅ Implemented globally |
 | Dark mode                                 | ✅ Implemented (class-based toggle) |
-| Scroll-triggered reveals fire correctly on real scroll (verified via headless-browser scroll simulation) | ✅ Verified — `AnnotatedDiagram`, `ProcessFlow` connecting lines, `ArchitectureFlow` staggered nodes, and `TechMarquee` all confirmed visually |
+| Scroll-triggered reveals fire correctly on real scroll (verified via headless-browser scroll simulation) | ✅ Verified — live pipeline, `ProcessFlow` connecting lines, `ArchitectureFlow` staggered nodes, and `TechMarquee` all confirmed visually |
 | Marquee pauses on hover/focus and is disabled under reduced motion | ✅ Verified in code (`group-hover:[animation-play-state:paused]`, `motion-safe:` variant, global reduced-motion override) |
 
-**Not verified in this environment** (requires a real browser, which this
-sandbox doesn't have): Lighthouse scores, pixel-level responsive QA at every
-breakpoint, and screen-reader walkthrough. The design was built against the
+v3 was also checked with headless Chrome screenshots: home in both modes and
+both themes at 1440, 1024, and 390 px, the chatbot answering, a case study,
+and the publication page.
+
+**Not verified in this environment:** Lighthouse scores and a screen-reader
+walkthrough. The design was built against the
 breakpoints and accessibility requirements in the brief, but running
 Lighthouse and a manual screen-reader pass after deployment is recommended
 before calling this fully production-verified.
@@ -298,15 +309,12 @@ before calling this fully production-verified.
 
 These were deliberately left out of the visible UI rather than guessed:
 
-1. **Publication DOI, volume, issue, and external link** — not present in the
-   source CV. Add them to `src/content/publication.ts` once confirmed against
-   the publisher record.
+1. **UMRANY wording** — approved by Syntech for public display (2026-12-08).
 2. **Rashad project** — not one of the Technical CV's six Selected Client
    Projects. Retained as an additional, non-featured project by decision on
    2026-10-21 (see `reviewNote` in `projects.ts`).
-3. **Teaching learner/cohort counts** — the approved Technical CV states
-   "500+ engineers and students" trained; this appears in the About summary.
-   Per-cohort counts remain placeholders in the Teaching CV and are excluded.
+3. **Learner count** — the site says 1000+ learners, matching the updated
+   Teaching CV.
 4. **Portfolio URL** — the site's own canonical URL is read from
    `NEXT_PUBLIC_SITE_URL` and must be set in Vercel once a domain is chosen.
 5. **English language proficiency** — intentionally not displayed anywhere on

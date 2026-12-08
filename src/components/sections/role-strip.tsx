@@ -7,7 +7,7 @@ export function RoleStrip() {
         {roleStrip.map((role) => (
           <span
             key={role}
-            className="font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint dark:text-ink-inverse/45"
+            className="font-mono text-[12px] text-ink-faint dark:text-ink-inverse/45"
           >
             {role}
           </span>

@@ -36,14 +36,14 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
       <div className="container-page">
         <Link
           href="/work"
-          className="inline-flex items-center gap-1.5 font-mono text-[11.5px] uppercase tracking-[0.1em] text-ink-faint transition-colors hover:text-primary-600 dark:text-ink-inverse/45"
+          className="inline-flex items-center gap-1.5 font-mono text-[12px] text-ink-faint transition-colors hover:text-primary-600 dark:text-ink-inverse/45"
         >
           <ArrowLeft size={13} />
           All work
         </Link>
 
         <div className="mt-6 flex flex-wrap items-center gap-2">
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-primary-600 dark:text-primary-300">
+          <span className="font-mono text-[12px] text-primary-600 dark:text-primary-300">
             {project.category}
           </span>
         </div>
@@ -55,7 +55,7 @@ export default function CaseStudyPage({ params }: { params: { slug: string } }) 
 
         <div className="mt-5 flex flex-wrap items-center gap-2">
           <StatusBadge label={project.statusLabel} />
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-faint dark:text-ink-inverse/45">
+          <span className="font-mono text-[12px] text-ink-faint dark:text-ink-inverse/45">
             Role: {project.role}
           </span>
         </div>
